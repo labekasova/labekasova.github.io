@@ -1,3 +1,4 @@
+import { formatArticleCount } from '../../formatArticleCount.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpenText, ChevronLeft, ChevronRight, ChevronsUp, Languages, ListTree, Moon, Play, Search, Sun, Volume2, X } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -93,19 +94,6 @@ const splitRuleContent = (content) => (
     .filter(Boolean)
 );
 
-const formatArticleCount = (count) => {
-  const lastTwoDigits = count % 100;
-  const lastDigit = count % 10;
-  const form = lastTwoDigits >= 11 && lastTwoDigits <= 14
-    ? 'статей'
-    : lastDigit === 1
-      ? 'статья'
-      : lastDigit >= 2 && lastDigit <= 4
-        ? 'статьи'
-        : 'статей';
-
-  return `${count} ${form}`;
-};
 
 function RuleSymbol({ rule, theme, compact = false }) {
   const sizeClasses = compact ? 'h-12 w-12' : 'h-14 w-14';

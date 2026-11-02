@@ -1,3 +1,4 @@
+import { formatArticleCount } from './formatArticleCount.js';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -95,19 +96,6 @@ const formatWordCount = (count) => {
   return `${count} ${form}`;
 };
 
-const formatArticleCount = (count) => {
-  const lastTwoDigits = count % 100;
-  const lastDigit = count % 10;
-  const form = lastTwoDigits >= 11 && lastTwoDigits <= 14
-    ? 'статей'
-    : lastDigit === 1
-      ? 'статья'
-      : lastDigit >= 2 && lastDigit <= 4
-        ? 'статьи'
-        : 'статей';
-
-  return `${count} ${form}`;
-};
 
 const toggleSelection = (selectedIds, id) => (
   selectedIds.includes(id)
